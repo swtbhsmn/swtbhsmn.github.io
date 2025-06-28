@@ -10,7 +10,7 @@ interface ChatMessagesProps {
   onSelectQuestion: (question: string) => void;
 }
 
-export const ChatMessages: React.FC<ChatMessagesProps> = ({ messages, isTyping, onSelectQuestion }) => {
+export const ChatMessages: React.FC<ChatMessagesProps> = ({ messages, isTyping, onSelectQuestion}) => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -34,7 +34,8 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({ messages, isTyping, 
             </div>
             <h3 className="text-lg font-semibold text-gray-800 mb-2">Welcome to AI Chat</h3>
             <p className="text-gray-600 text-sm max-w-xs mb-4">
-              I'm here to help you with any questions or tasks. Choose from the suggestions below or ask me anything!
+              {/* I'm here to help you with any questions or tasks. Choose from the suggestions below or ask me anything! */}
+              Have questions about me I’m all ears — type away!
             </p>
           </div>
           
@@ -46,7 +47,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({ messages, isTyping, 
       ) : (
         <div className="p-4">
           {messages.map((message) => (
-            <MessageBubble key={message.id} message={message} />
+            <MessageBubble key={message.id} message={message}/>
           ))}
           {isTyping && <TypingIndicator />}
         </div>

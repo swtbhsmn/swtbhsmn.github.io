@@ -5,33 +5,9 @@ import { Message, ChatState } from '../types/chat';
 const STORAGE_KEY = 'chat-messages';
 
 
+const mockAPIResponse = async (userMessage: string,chatUrl:string): Promise<any> => {
 
-// Mock RAG/GPT API simulation with contextual responses
-const mockAPIResponse = async (userMessage: string): Promise<string> => {
-  // Simulate API delay
-  await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 2000));
-
-  const message = userMessage.toLowerCase();
-
-  // Contextual responses based on common questions
-  if (message.includes('get started') || message.includes('getting started')) {
-    return "Great question! To get started, you can explore the main features through the navigation menu. I recommend beginning with the dashboard to get an overview of all available tools and options. Would you like me to guide you through any specific feature?";
-  }
-
-  if (message.includes('features') || message.includes('what can')) {
-    return "I'm glad you're interested in the features! This platform offers a comprehensive set of tools including real-time chat, document management, analytics dashboard, user management, and integration capabilities. Each feature is designed to streamline your workflow. Which specific feature would you like to learn more about?";
-  }
-
-  if (message.includes('settings') || message.includes('customize') || message.includes('configuration')) {
-    return "You can customize your experience through the Settings panel. Here you'll find options for notifications, appearance themes, language preferences, privacy controls, and integration settings. To access settings, look for the gear icon in the top navigation. Is there a particular setting you'd like to adjust?";
-  }
-
-  if (message.includes('help') || message.includes('support') || message.includes('problem')) {
-    return "I'm here to help! You can get support through several channels: this chat for immediate assistance, our comprehensive help documentation, video tutorials, or you can submit a support ticket for complex issues. What specific challenge are you facing? I'll do my best to provide a solution.";
-  }
-
-  // Generic contextual responses
-  const response = await fetch('https://api.swetabh.com/portfolio/ask', {
+  const response = await fetch(chatUrl, {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
@@ -41,10 +17,11 @@ const mockAPIResponse = async (userMessage: string): Promise<string> => {
 
   const responses = await response.json();
 
-  return responses?.answer;
+  return responses;
 };
 
-export const useChat = () => {
+export const useChat = (chatUrl:string) => {
+
   const [chatState, setChatState] = useState<ChatState>({
     messages: [],
     isOpen: false,
@@ -72,12 +49,13 @@ export const useChat = () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
   }, []);
 
-  const addMessage = useCallback((content: string, role: 'user' | 'assistant') => {
+  const addMessage = useCallback((content: string, role: 'user' | 'assistant',cached:boolean) => {
     const newMessage: Message = {
       id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
       content,
       role,
       timestamp: new Date(),
+      cached:cached
     };
 
     setChatState(prev => {
@@ -92,18 +70,14 @@ export const useChat = () => {
   const sendMessage = useCallback(async (content: string) => {
     if (!content.trim()) return;
 
-    // Add user message
-    addMessage(content, 'user');
-
-    // Set typing indicator
+    addMessage(content, 'user',false);
     setChatState(prev => ({ ...prev, isTyping: true }));
-
+    
     try {
-      // Get AI response
-      const response = await mockAPIResponse(content);
-      addMessage(response, 'assistant');
+      const response = await mockAPIResponse(content,chatUrl);
+      addMessage(response?.answer, 'assistant',response?.cached);
     } catch (error) {
-      addMessage('Sorry, I encountered an error. Please try again.', 'assistant');
+      addMessage('Sorry, I encountered an error. Please try again.', 'assistant',false);
     } finally {
       setChatState(prev => ({ ...prev, isTyping: false }));
     }
@@ -124,6 +98,6 @@ export const useChat = () => {
     isTyping: chatState.isTyping,
     sendMessage,
     toggleChat,
-    clearMessages,
+    clearMessages
   };
 };
