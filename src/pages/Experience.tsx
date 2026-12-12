@@ -1,296 +1,238 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, Award, Users, TrendingUp, Code } from 'lucide-react';
+import { ArrowUpRight, Briefcase, Check, Download, GraduationCap, Linkedin, Mail, MapPin, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { currentRole, profileName, yearOfExperience } from '../constant';
+import { CtaBanner, Eyebrow, HeroBackdrop, IconBadge, fadeUp, inView, stagger } from '../components/ui/section';
 
-const Experience = () => {
-  const experiences = [
-    {
-      "title": "Software Engineer",
-      "company": "DataGrokr Analytics Pvt. Ltd.",
-      "location": "Bengaluru, Karnataka, India",
-      "period": "January 2022 - Present",
-      "type": "Full-time",
-      "description": "Worked on multiple projects as a fullstack developer. Role includes feature development, enhancement and optimizations, troubleshooting production issues, code review, and participating in daily stand-ups.",
-      "achievements": [
-        "Optimised React components and improved rendering efficiency, increasing application performance by 35% to 85%",
-        "Implemented lazy loading and code-splitting, reducing load times by 50%",
-        "Refactored state management using Context API/Redux, leading to smoother UI interactions and a 40% improvement in response time",
-        "Monitored and improved front-end performance by implementing best practices and conducting performance testing",
-        "Actively contributed to CI/CD workflows and Dockerized environments, ensuring high availability and minimal deployment downtime"
-      ],
-      "technologies": ["React.js", "Node.js", "FastAPI", "Redux", "Docker", "CI/CD", "JavaScript", "AWS", "Python", "Chalice", "Swagger", "OAuth", "JWT"],
-      "logo": "/images/SwetabhSuman.png"
-    }
-    ,
-    {
-      "title": "Software Engineer (Intern)",
-      "company": "DataGrokr Analytics Pvt. Ltd.",
-      "location": "Bengaluru, Karnataka, India",
-      "period": "July 2021 - December 2021",
-      "type": "Internship",
-      "description": "Collaborated with the development team to discuss user interface ideas and applications.",
-      "achievements": [
-        "Developed RESTful APIs using Express.js, significantly improving data retrieval performance for reporting dashboards",
-        "Gained hands-on experience with JavaScript libraries and frameworks, including React.js and Angular"
-      ],
-      "technologies": ["React.js", "Angular", "Express.js", "JavaScript", "MySQL", "Git", "GitHub"],
-      "logo": "/images/SwetabhSuman.png"
-    }
+const experiences = [
+  {
+    title: 'Senior Software Design Engineer',
+    company: 'WinWire',
+    location: 'Full-time',
+    period: 'Oct 2026 — Present',
+    summary: 'Currently working as a Senior Software Design Engineer at WinWire.',
+    achievements: [],
+    technologies: [],
+  },
+  {
+    title: 'Software Engineer',
+    company: 'MapleLabs (A Xoriant Company)',
+    location: 'Full-time · Hybrid',
+    period: 'Aug 2025 — Aug 2026',
+    summary: 'Delivered secure full-stack product features and cloud-native services across React, Node.js, TypeScript, Python, and AWS.',
+    achievements: [
+      'Developed React, TypeScript, and Node.js features backed by REST APIs, JWT authentication, token rotation, and OAuth2 flows.',
+      'Built reusable UI components, server-side rendering, routing, and state-management flows to improve usability and initial-load performance.',
+      'Delivered backend services with AWS Lambda, API Gateway, and Amazon S3.',
+      'Reduced invalid API traffic by 30% with rate limiting and request-validation middleware.',
+      'Improved release reliability through peer reviews, automated tests, production troubleshooting, and Agile delivery.',
+    ],
+    technologies: ['React', 'TypeScript', 'Node.js', 'Python', 'AWS', 'OAuth2', 'JWT'],
+  },
+  {
+    title: 'Software Engineer',
+    company: 'DataGrokr Analytics Pvt. Ltd.',
+    location: 'Full-time · Bengaluru, India',
+    period: 'Jan 2022 — Jun 2025',
+    summary: 'Owned cloud-native application features from implementation and performance tuning through deployment and production support.',
+    achievements: [
+      'Optimised React components and rendering paths, delivering measured performance improvements of up to 40%.',
+      'Reduced load time by 50% through lazy loading and code splitting.',
+      'Refactored Context API and Redux state flows, improving interface response time by 40%.',
+      'Configured Jenkins on AWS EC2 to automate CI/CD and application deployments.',
+      'Implemented OAuth2, JWT, and custom AWS Lambda authorizers for secure, resource-level API access.',
+      'Diagnosed production issues from application logs and system behaviour, then delivered root-cause fixes.',
+    ],
+    technologies: ['React', 'Redux', 'Node.js', 'FastAPI', 'Python', 'AWS', 'Docker', 'Jenkins'],
+  },
+  {
+    title: 'Software Engineer Intern',
+    company: 'DataGrokr Analytics Pvt. Ltd.',
+    location: 'Internship · Bengaluru, India',
+    period: 'Jul 2021 — Dec 2021',
+    summary: 'Built APIs for business applications and collaborated with senior engineers on production-ready features.',
+    achievements: [
+      'Developed Express.js REST APIs that improved data retrieval for reporting dashboards.',
+      'Contributed to user-interface development with React and Angular.',
+    ],
+    technologies: ['Express.js', 'React', 'Angular', 'JavaScript', 'MySQL', 'Git'],
+  },
+];
 
-  ];
+const capabilities = [
+  { title: 'Frontend', skills: ['React', 'TypeScript', 'Redux', 'Angular', 'Responsive UI', 'Performance'] },
+  { title: 'Backend & AI', skills: ['Node.js', 'Express.js', 'Python', 'FastAPI', 'REST APIs', 'Generative AI'] },
+  { title: 'Cloud & Delivery', skills: ['AWS Lambda', 'API Gateway', 'Amazon S3', 'Docker', 'Jenkins', 'CI/CD'] },
+  { title: 'Security & Data', skills: ['OAuth2', 'JWT', 'MongoDB', 'MySQL', 'Redis', 'API validation'] },
+];
 
-  const stats = [
-    { icon: Code, value: '25+', label: 'Projects Completed' },
-    { icon: Users, value: '10+', label: 'Clients Served' },
-    { icon: Award, value: '3+', label: 'Certifications' },
-    { icon: TrendingUp, value: '3+', label: 'Years Experience' },
-  ];
+const highlights = [
+  { value: yearOfExperience, label: 'years building production software' },
+  { value: 'Up to 40%', label: 'measured frontend performance gains' },
+  { value: '50%', label: 'reduction in load time' },
+  { value: '30%', label: 'fewer invalid API requests' },
+];
 
-  return (
-    <div className="min-h-screen pt-16">
-      {/* Hero Section */}
-      <section className="section-padding py-20">
-        <div className="container-max">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h1 className="text-4xl lg:text-5xl font-bold text-dark-900 mb-6">
-              My <span className="gradient-text">Experience</span>
-            </h1>
-            <p className="text-lg text-dark-600 max-w-3xl mx-auto">
-              A journey through my professional career, highlighting key roles, achievements,
-              and the technologies I've worked with along the way.
-            </p>
-          </motion.div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
-            {stats.map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="text-center"
-              >
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4">
-                  <stat.icon className="h-8 w-8 text-primary-600" />
-                </div>
-                <div className="text-3xl font-bold gradient-text mb-2">{stat.value}</div>
-                <div className="text-dark-600">{stat.label}</div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Experience Timeline */}
-      <section className="section-padding py-20 bg-gray-50">
-        <div className="container-max">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl lg:text-4xl font-bold text-dark-900 mb-4">
-              Professional Journey
-            </h2>
-            <p className="text-lg text-dark-600 max-w-2xl mx-auto">
-              My career progression and key milestones in software development.
-            </p>
-          </motion.div>
-
-          <div className="max-w-4xl mx-auto">
-            {experiences.map((exp, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="relative mb-12 last:mb-0"
-              >
-                {/* Timeline Line */}
-                {index < experiences.length - 1 && (
-                  <div className="absolute left-6 top-20 w-0.5 h-full bg-gray-300 -z-10"></div>
-                )}
-
-                <div className="flex items-start space-x-6">
-                  {/* Company Logo */}
-                  <div className="flex-shrink-0">
-                    <img
-                      src={exp.logo}
-                      alt={exp.company}
-                      className="w-12 h-12 rounded-full object-cover border-4 border-white shadow-lg"
-                    />
-                  </div>
-
-                  {/* Content */}
-                  <div className="flex-1 card p-6">
-                    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-4">
-                      <div>
-                        <h3 className="text-xl font-semibold text-dark-900 mb-1">
-                          {exp.title}
-                        </h3>
-                        <div className="text-primary-600 font-medium mb-2">
-                          {exp.company}
-                        </div>
-                      </div>
-                      <div className="flex flex-col lg:items-end text-sm text-dark-500">
-                        <div className="flex items-center mb-1">
-                          <Calendar className="h-4 w-4 mr-1" />
-                          {exp.period}
-                        </div>
-                        <div className="flex items-center mb-1">
-                          <MapPin className="h-4 w-4 mr-1" />
-                          {exp.location}
-                        </div>
-                        <span className="px-2 py-1 bg-primary-100 text-primary-700 rounded-full text-xs">
-                          {exp.type}
-                        </span>
-                      </div>
-                    </div>
-
-                    <p className="text-dark-600 mb-4">{exp.description}</p>
-
-                    {/* Achievements */}
-                    <div className="mb-4">
-                      <h4 className="font-semibold text-dark-900 mb-2">Key Achievements:</h4>
-                      <ul className="space-y-1">
-                        {exp.achievements.map((achievement, achIndex) => (
-                          <li key={achIndex} className="flex items-start">
-                            <span className="text-primary-600 mr-2">•</span>
-                            <span className="text-dark-600">{achievement}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Technologies */}
-                    <div>
-                      <h4 className="font-semibold text-dark-900 mb-2">Technologies Used:</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {exp.technologies.map((tech) => (
-                          <span key={tech} className="skill-tag">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Skills Gained */}
-      <section className="section-padding py-20">
-        <div className="container-max">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl lg:text-4xl font-bold text-dark-900 mb-4">
-              Skills Developed
-            </h2>
-            <p className="text-lg text-dark-600 max-w-2xl mx-auto">
-              Throughout my career, I've developed both technical and soft skills that make me an effective developer.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="card p-6"
+const Experience = () => (
+  <div className="overflow-hidden">
+    {/* Header */}
+    <section className="relative pb-16 pt-28 lg:pb-20 lg:pt-36">
+      <HeroBackdrop />
+      <div className="container-wide">
+        <motion.div variants={stagger} initial="hidden" animate="visible" className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="max-w-3xl">
+            <motion.span
+              variants={fadeUp}
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200 sm:text-sm dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/20"
             >
-              <h3 className="text-xl font-semibold text-dark-900 mb-4">Technical Skills</h3>
-              <ul className="space-y-2">
-                {[
-                  'Full-stack web development',
-                  'Database design and optimization',
-                  'Cloud architecture and deployment',
-                  'API design and development',
-                  'Testing and quality assurance',
-                  'Performance optimization',
-                ].map((skill, index) => (
-                  <li key={index} className="flex items-center">
-                    <Code className="h-4 w-4 text-primary-600 mr-2" />
-                    <span className="text-dark-600">{skill}</span>
-                  </li>
-                ))}
-              </ul>
+              <Sparkles className="h-4 w-4" /> Open to impactful engineering opportunities
+            </motion.span>
+            <motion.div variants={fadeUp} className="mt-5">
+              <Eyebrow>Résumé</Eyebrow>
             </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="card p-6"
-            >
-              <h3 className="text-xl font-semibold text-dark-900 mb-4">Soft Skills</h3>
-              <ul className="space-y-2">
-                {[
-                  'Team leadership and mentoring',
-                  'Project management',
-                  'Client communication',
-                  'Problem-solving and debugging',
-                  'Agile development methodologies',
-                  'Code review and collaboration',
-                ].map((skill, index) => (
-                  <li key={index} className="flex items-center">
-                    <Users className="h-4 w-4 text-primary-600 mr-2" />
-                    <span className="text-dark-600">{skill}</span>
-                  </li>
-                ))}
-              </ul>
+            <motion.h1 variants={fadeUp} className="mt-2 text-4xl font-extrabold leading-[1.08] text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
+              <span className="gradient-text">{profileName}</span>
+            </motion.h1>
+            <motion.p variants={fadeUp} className="mt-3 text-xl font-semibold text-slate-700 sm:text-2xl dark:text-slate-200">
+              {currentRole.title} · {currentRole.company}
+            </motion.p>
+            <motion.p variants={fadeUp} className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+              I build reliable web products across the stack—from responsive React interfaces and secure APIs to cloud-native services and practical AI features. My work centres on measurable performance, maintainable systems, and thoughtful user experiences.
+            </motion.p>
+            <motion.div variants={fadeUp} className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-600 dark:text-slate-300">
+              <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-primary-600 dark:text-primary-400" /> Bengaluru, India</span>
+              <a href="mailto:contact@swetabh.com" className="inline-flex items-center gap-2 hover:text-primary-600"><Mail className="h-4 w-4 text-primary-600 dark:text-primary-400" /> contact@swetabh.com</a>
+              <a href="https://www.linkedin.com/in/swetabhsuman/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-primary-600"><Linkedin className="h-4 w-4 text-primary-600 dark:text-primary-400" /> LinkedIn profile</a>
             </motion.div>
           </div>
-        </div>
-      </section>
-
-      {/* Call to Action */}
-      <section className="section-padding py-20 bg-dark-900 text-white">
-        <div className="container-max">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center"
-          >
-            <h2 className="text-3xl lg:text-4xl font-bold mb-6">
-              Ready to Work Together?
-            </h2>
-            <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
-              I'm always interested in new opportunities and exciting projects.
-              Let's discuss how my experience can help bring your ideas to life.
-            </p>
-            <a
-              href="/contact"
-              className="inline-flex items-center bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-lg font-medium transition-all duration-200 hover:shadow-lg hover:scale-105"
-            >
-              Get In Touch
+          <motion.div variants={fadeUp} className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+            <a href="/docs/Swetabh_Suman_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center justify-center gap-2">
+              <Download className="h-5 w-5" /> Download PDF
             </a>
+            <Link to="/contact" className="btn-secondary inline-flex items-center justify-center gap-2">
+              Start a conversation <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </motion.div>
+        </motion.div>
+
+        {/* Highlights */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="mt-12 grid grid-cols-2 gap-y-5 rounded-2xl bg-white/85 p-4 shadow-xl shadow-primary-900/5 ring-1 ring-slate-100 backdrop-blur sm:p-6 lg:grid-cols-4 lg:divide-x lg:divide-slate-200 dark:bg-slate-900/80 dark:ring-slate-800 dark:lg:divide-slate-700/60"
+        >
+          {highlights.map((h) => (
+            <div key={h.label} className="px-3 sm:px-5">
+              <p className="font-display text-2xl font-bold sm:text-3xl"><span className="gradient-text">{h.value}</span></p>
+              <p className="mt-1 text-sm leading-5 text-slate-500 dark:text-slate-400">{h.label}</p>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+
+    <section className="section-padding pb-20">
+      <div className="container-max grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
+        {/* Timeline */}
+        <div aria-labelledby="experience-heading">
+          <motion.div {...inView} variants={fadeUp} className="mb-10 flex items-center gap-4">
+            <IconBadge icon={Briefcase} />
+            <div>
+              <Eyebrow>Career</Eyebrow>
+              <h2 id="experience-heading" className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">Professional experience</h2>
+            </div>
+          </motion.div>
+
+          <div className="relative space-y-6 before:absolute before:bottom-4 before:left-[0.7rem] before:top-4 before:w-0.5 before:bg-primary-200 dark:before:bg-primary-500/30">
+            {experiences.map((exp, index) => (
+              <motion.article key={`${exp.company}-${exp.period}`} {...inView} variants={fadeUp} className="relative pl-10">
+                <span
+                  className={`absolute left-0 top-7 h-6 w-6 rounded-full border-[6px] border-white bg-primary-600 shadow dark:border-slate-950 dark:bg-primary-400 ${
+                    index === 0 ? 'ring-4 ring-primary-200 dark:ring-primary-500/30' : ''
+                  }`}
+                />
+                <div className="card p-6 hover:translate-y-0 sm:p-8">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                    <div>
+                      <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">{exp.title}</h3>
+                      <p className="mt-0.5 font-semibold text-primary-700 dark:text-primary-300">{exp.company}</p>
+                    </div>
+                    <div className="shrink-0 text-sm sm:text-right">
+                      <span className="inline-block rounded-full bg-primary-50 px-3 py-1 font-semibold text-primary-700 dark:bg-primary-500/10 dark:text-primary-300">{exp.period}</span>
+                      <p className="mt-1.5 text-slate-500 dark:text-slate-400">{exp.location}</p>
+                    </div>
+                  </div>
+                  <p className="mt-5 leading-7 text-slate-600 dark:text-slate-300">{exp.summary}</p>
+                  {exp.achievements.length > 0 && (
+                    <ul className="mt-5 space-y-3">
+                      {exp.achievements.map((a) => (
+                        <li key={a} className="flex items-start gap-3 text-sm leading-6 text-slate-600 sm:text-base dark:text-slate-400">
+                          <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-100 dark:bg-primary-500/15">
+                            <Check className="h-3 w-3 text-primary-700 dark:text-primary-300" aria-hidden="true" />
+                          </span>
+                          <span>{a}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {exp.technologies.length > 0 && (
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {exp.technologies.map((t) => (
+                        <span key={t} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">{t}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </motion.article>
+            ))}
+          </div>
         </div>
-      </section>
-    </div>
-  );
-};
+
+        {/* Sidebar */}
+        <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
+          <motion.section {...inView} variants={fadeUp} aria-labelledby="skills-heading" className="card p-6 hover:translate-y-0">
+            <Eyebrow>Toolbox</Eyebrow>
+            <h2 id="skills-heading" className="mt-1 text-xl font-bold text-slate-900 dark:text-white">Core capabilities</h2>
+            <div className="mt-5 space-y-4">
+              {capabilities.map((c) => (
+                <div key={c.title}>
+                  <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">{c.title}</h3>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {c.skills.map((s) => (
+                      <span key={s} className="rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">{s}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+
+          <motion.section {...inView} variants={fadeUp} aria-labelledby="education-heading" className="rounded-2xl bg-gradient-to-br from-primary-50 to-indigo-50 p-6 ring-1 ring-primary-100 dark:from-primary-500/10 dark:to-indigo-500/5 dark:ring-primary-500/20">
+            <GraduationCap className="h-7 w-7 text-primary-700 dark:text-primary-300" />
+            <h2 id="education-heading" className="mt-4 text-xl font-bold text-slate-900 dark:text-white">Education</h2>
+            <p className="mt-3 font-semibold text-slate-800 dark:text-slate-100">B.Tech, Computer Science</p>
+            <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-400">Lovely Professional University · 2021</p>
+          </motion.section>
+
+          <motion.section {...inView} variants={fadeUp} aria-labelledby="focus-heading" className="card p-6 hover:translate-y-0">
+            <Eyebrow>Beyond work</Eyebrow>
+            <h2 id="focus-heading" className="mt-1 text-xl font-bold text-slate-900 dark:text-white">Product mindset</h2>
+            <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-400">I build independent products and open-source utilities, including AI-assisted experiences and a published TypeScript string utility package.</p>
+            <Link to="/projects" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary-600 hover:gap-3 dark:text-primary-400">
+              View selected work <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </motion.section>
+        </aside>
+      </div>
+    </section>
+
+    <section className="section-padding pb-24">
+      <div className="container-max">
+        <CtaBanner />
+      </div>
+    </section>
+  </div>
+);
 
 export default Experience;

@@ -1,285 +1,216 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { Code, Database, Cloud, Smartphone, Palette, Zap } from 'lucide-react';
+import { ArrowUpRight, BadgeCheck, BookOpen, BrainCircuit, Cloud, Code, Database, Repeat, Share2, ShieldCheck, TestTube2, Zap } from 'lucide-react';
+import { certification, techStack, yearOfExperience } from '../constant';
+import { useGetProjectsQuery } from '../store/projectsApi';
+import { CtaBanner, IconBadge, PageHero, SectionHeading, TechIcon, fadeUp, inView, stagger } from '../components/ui/section';
+
+const skillCategories = [
+  {
+    icon: Code,
+    title: 'Frontend Development',
+    description: 'Responsive, maintainable interfaces and modern application architecture.',
+    skills: ['React.js', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'Server-side rendering', 'State management'],
+  },
+  {
+    icon: Database,
+    title: 'Backend Development',
+    description: 'Secure services, distributed systems, and well-documented APIs.',
+    skills: ['Node.js', 'Express.js', 'Python', 'FastAPI', 'REST APIs', 'OpenAPI / Swagger', 'Microservices'],
+  },
+  {
+    icon: Database,
+    title: 'Databases',
+    description: 'Data modelling and persistence across relational and NoSQL systems.',
+    skills: ['MongoDB', 'PostgreSQL', 'MySQL', 'DynamoDB', 'Redis'],
+  },
+  {
+    icon: Cloud,
+    title: 'Cloud & DevOps',
+    description: 'Cloud-native delivery, infrastructure, and observable production systems.',
+    skills: ['AWS Lambda', 'API Gateway', 'Amazon S3', 'EC2', 'CloudWatch', 'IAM', 'CloudFormation', 'Docker', 'Jenkins', 'CI/CD'],
+  },
+  {
+    icon: BrainCircuit,
+    title: 'Generative AI',
+    description: 'Practical AI integrations that turn model capabilities into useful features.',
+    skills: ['LLM API integration', 'AI product features', 'Prompt engineering', 'Conversational interfaces'],
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Security & Architecture',
+    description: 'Production-minded patterns for scalable and protected applications.',
+    skills: ['OAuth2', 'JWT', 'Okta', 'RBAC', 'Distributed systems', 'Serverless architecture', 'Design patterns'],
+  },
+  {
+    icon: TestTube2,
+    title: 'Quality & Observability',
+    description: 'Testing and diagnostics that keep systems dependable in production.',
+    skills: ['Jest', 'Mocha', 'Chai', 'Unit testing', 'Integration testing', 'Structured logging', 'Root-cause analysis'],
+  },
+  {
+    icon: Zap,
+    title: 'Tools & Others',
+    description: 'The everyday tools and practices behind collaborative delivery.',
+    skills: ['Git', 'GitHub', 'Jira', 'Postman', 'Agile', 'Chrome extensions'],
+  },
+];
+
+const certifications = [
+  {
+    title: 'AWS Certified Developer',
+    issuer: 'Amazon Web Services',
+    date: 'Credential verified',
+    credential: 'RG1WN5MCVMEEQ7K9',
+    href: certification.href,
+  },
+  {
+    title: 'Backend with Node.js, Express & MongoDB',
+    issuer: 'Coursera',
+    date: 'Credential verified',
+    credential: 'HTR2BBSRGNM7',
+    href: 'https://www.coursera.org/account/accomplishments/certificate/HTR2B8SRGNM7',
+  },
+];
+
+
+const learning = [
+  { icon: BookOpen, title: 'Stay Current', description: 'Following industry trends and emerging technologies' },
+  { icon: Repeat, title: 'Practice Daily', description: 'Coding challenges and personal projects' },
+  { icon: Share2, title: 'Share Knowledge', description: 'Contributing to open source and mentoring others' },
+];
 
 const Skills = () => {
-  const skillCategories = [
-    {
-      icon: Code,
-      title: 'Frontend Development',
-      skills: [
-        { name: 'JavaScript', level: 95 },
-        { name: 'React', level: 92 },
-        { name: 'TypeScript', level: 90 },
-        { name: 'Next.js', level: 88 },
-        { name: 'CSS3', level: 95 },
-      ],
-    },
-    {
-      icon: Database,
-      title: 'Backend Development',
-      skills: [
-        { name: 'Node.js', level: 92 },
-        { name: 'Python', level: 88 },
-        { name: 'Express.js', level: 90 },
-        { name: 'FastAPI', level: 80 },
-        { name: 'GraphQL', level: 82 },
-        { name: 'REST APIs', level: 95 },
-        { name: 'Microservices', level: 80 },
-      ],
-    },
-    {
-      icon: Database,
-      title: 'Databases',
-      skills: [
-        { name: 'MongoDB', level: 90 },
-        { name: 'Redis', level: 82 },
-        { name: 'MySQL', level: 80 },
-        { name: 'DynamoDB', level: 75 },
-      ],
-    },
-    {
-      icon: Cloud,
-      title: 'Cloud & DevOps',
-      skills: [
-        { name: 'AWS', level: 85 },
-        { name: 'Docker', level: 88 },
-        { name: 'CI/CD', level: 82 },
-      ],
-    },
-    {
-      icon: Zap,
-      title: 'Tools & Others',
-      skills: [
-        { name: 'Git', level: 95 },
-        { name: 'Webpack', level: 85 },
-        { name: 'Vite', level: 85 },
-        { name: 'Jest', level: 88 },
-        { name: 'Chai', level: 82 },
-        { name: 'Mocha', level: 82 },
-        { name: 'Figma', level: 80 },
-        { name: 'Agile', level: 90 },
-        { name: 'Chrome Plugin', level: 90 },
-      ],
-    },
-  ];
-
-  const certifications = [
-    {
-      title: 'AWS Certified Developer',
-      issuer: 'Amazon Web Services',
-      date: '2023',
-      image: 'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=200',
-    },
-    {
-      title: 'Server-side Development with Node.js, Express, and MongoDB',
-      issuer: 'Coursera',
-      date: '2020',
-      image: 'https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=200',
-    },
-    {
-      title: 'Front-End Web Development with React',
-      issuer: 'Coursera',
-      date: '2020',
-      image: 'https://images.pexels.com/photos/3184293/pexels-photo-3184293.jpeg?auto=compress&cs=tinysrgb&w=200',
-    },
+  const { data: projects } = useGetProjectsQuery();
+  const stats = [
+    { value: 'Full-stack', label: 'Product Engineering' },
+    { value: yearOfExperience, label: 'Years Experience' },
+    { value: projects ? `${projects.length}` : '–', label: 'Selected Projects' },
+    { value: `${certifications.length}`, label: 'Certifications' },
   ];
 
   return (
-    <div className="min-h-screen pt-16">
-      {/* Hero Section */}
-      <section className="section-padding py-20">
-        <div className="container-max">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h1 className="text-4xl lg:text-5xl font-bold text-dark-900 mb-6">
-              My <span className="gradient-text">Skills</span>
-            </h1>
-            <p className="text-lg text-dark-600 max-w-3xl mx-auto">
-              A comprehensive overview of my technical skills, tools, and technologies I work with.
-              I'm always learning and expanding my skill set to stay current with industry trends.
-            </p>
-          </motion.div>
+  <div className="overflow-hidden">
+    <PageHero
+      eyebrow="My Expertise"
+      title={
+        <>
+          Skills &amp; <span className="gradient-text">toolkit</span>
+        </>
+      }
+      description="My toolkit spans product interfaces, backend systems, cloud delivery, and Generative AI integrations—everything needed to take an idea into production."
+    >
+      <div className="flex flex-wrap gap-3">
+        {techStack.map((t) => (
+          <TechIcon key={t.name} tech={t} size="sm" />
+        ))}
+      </div>
+    </PageHero>
 
-          {/* Skills Overview */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
-            {[
-              { number: '20+', label: 'Technologies' },
-              { number: '3+', label: 'Years Experience' },
-              { number: '25+', label: 'Projects Built' },
-              { number: '3+', label: 'Certifications' },
-            ].map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="text-center"
-              >
-                <div className="text-3xl lg:text-4xl font-bold gradient-text mb-2">
-                  {stat.number}
-                </div>
-                <div className="text-dark-600">{stat.label}</div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Skills Categories */}
-      <section className="section-padding py-20 bg-gray-50">
-        <div className="container-max">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl lg:text-4xl font-bold text-dark-900 mb-4">
-              Technical Skills
-            </h2>
-            <p className="text-lg text-dark-600 max-w-2xl mx-auto">
-              My proficiency across different areas of software development.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {skillCategories.map((category, categoryIndex) => (
-              <motion.div
-                key={categoryIndex}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: categoryIndex * 0.1 }}
-                viewport={{ once: true }}
-                className="card p-6"
-              >
-                <div className="flex items-center mb-6">
-                  <div className="inline-flex items-center justify-center w-12 h-12 bg-primary-100 rounded-lg mr-4">
-                    <category.icon className="h-6 w-6 text-primary-600" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-dark-900">
-                    {category.title}
-                  </h3>
-                </div>
-
-                <div className="space-y-4">
-                  {category.skills.map((skill, skillIndex) => (
-                    <div key={skillIndex}>
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="text-dark-700 font-medium">{skill.name}</span>
-                        <span className="text-sm text-dark-500">{skill.level}%</span>
-                      </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${skill.level}%` }}
-                          transition={{ duration: 1, delay: skillIndex * 0.1 }}
-                          viewport={{ once: true }}
-                          className="bg-gradient-to-r from-primary-500 to-primary-600 h-2 rounded-full"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Certifications */}
-      <section className="section-padding py-20">
-        <div className="container-max">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl lg:text-4xl font-bold text-dark-900 mb-4">
-              Certifications
-            </h2>
-            <p className="text-lg text-dark-600 max-w-2xl mx-auto">
-              Professional certifications that validate my expertise in various technologies.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {certifications.map((cert, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="card p-6 text-center"
-              >
-                <img
-                  src={cert.image}
-                  alt={cert.title}
-                  className="w-20 h-20 mx-auto rounded-full mb-4 object-cover"
-                />
-                <h3 className="text-lg font-semibold text-dark-900 mb-2">
-                  {cert.title}
-                </h3>
-                <p className="text-primary-600 font-medium mb-1">{cert.issuer}</p>
-                <p className="text-dark-500 text-sm">{cert.date}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Learning Philosophy */}
-      <section className="section-padding py-20 bg-dark-900 text-white">
-        <div className="container-max">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center max-w-4xl mx-auto"
-          >
-            <h2 className="text-3xl lg:text-4xl font-bold mb-6">
-              Continuous Learning
-            </h2>
-            <p className="text-lg text-gray-300 mb-8">
-              "The beautiful thing about learning is that no one can take it away from you."
-              I believe in staying curious and continuously expanding my knowledge to build better solutions.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                {
-                  title: 'Stay Current',
-                  description: 'Following industry trends and emerging technologies',
-                },
-                {
-                  title: 'Practice Daily',
-                  description: 'Coding challenges and personal projects',
-                },
-                {
-                  title: 'Share Knowledge',
-                  description: 'Contributing to open source and mentoring others',
-                },
-              ].map((item, index) => (
-                <div key={index} className="text-center">
-                  <h3 className="text-xl font-semibold mb-3">{item.title}</h3>
-                  <p className="text-gray-400">{item.description}</p>
-                </div>
-              ))}
+    {/* Stats strip */}
+    <section className="section-padding">
+      <div className="container-max">
+        <motion.div
+          {...inView}
+          variants={fadeUp}
+          className="grid grid-cols-2 gap-y-4 rounded-2xl bg-white/85 p-4 shadow-xl shadow-primary-900/5 ring-1 ring-slate-100 backdrop-blur sm:p-6 md:grid-cols-4 md:divide-x md:divide-slate-200 dark:bg-slate-900/80 dark:ring-slate-800 dark:md:divide-slate-700/60"
+        >
+          {stats.map((s) => (
+            <div key={s.label} className="px-4 text-center">
+              <div className="font-display text-2xl font-bold sm:text-3xl">
+                <span className="gradient-text">{s.value}</span>
+              </div>
+              <div className="mt-1 text-sm text-slate-500 dark:text-slate-400">{s.label}</div>
             </div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+
+    {/* Categories */}
+    <section className="section-padding py-20">
+      <div className="container-max">
+        <SectionHeading eyebrow="Capabilities" title="Technical Skills" description="Technologies I use to build reliable applications and AI-powered product experiences." />
+        <motion.div {...inView} variants={stagger} className="grid gap-5 md:grid-cols-2">
+          {skillCategories.map((c) => (
+            <motion.div key={c.title} variants={fadeUp} className="card p-6 sm:p-7">
+              <div className="flex items-center gap-4">
+                <IconBadge icon={c.icon} />
+                <div>
+                  <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">{c.title}</h3>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">{c.description}</p>
+                </div>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {c.skills.map((skill) => (
+                  <span key={skill} className="skill-tag">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+
+    {/* Certifications */}
+    <section className="section-padding py-12">
+      <div className="container-max">
+        <SectionHeading eyebrow="Verified" title="Certifications" description="Professional certifications that validate my expertise." />
+        <motion.div {...inView} variants={stagger} className="grid gap-5 md:grid-cols-2">
+          {certifications.map((cert) => (
+            <motion.a
+              key={cert.title}
+              variants={fadeUp}
+              href={cert.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card group flex items-start gap-5 p-6 sm:p-7"
+            >
+              <IconBadge icon={BadgeCheck} className="h-14 w-14" />
+              <div className="min-w-0 flex-1">
+                <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">{cert.title}</h3>
+                <p className="font-medium text-primary-700 dark:text-primary-300">{cert.issuer}</p>
+                <p className="mt-2 font-mono text-xs text-slate-500 dark:text-slate-400">ID: {cert.credential}</p>
+              </div>
+              <ArrowUpRight className="h-5 w-5 shrink-0 text-slate-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-600" />
+            </motion.a>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+
+    {/* Learning */}
+    <section className="section-padding py-20">
+      <div className="container-max">
+        <div className="rounded-3xl bg-gradient-to-br from-slate-50 to-primary-50/60 p-6 ring-1 ring-slate-100 sm:p-10 dark:from-slate-900 dark:to-slate-900/40 dark:ring-slate-800">
+          <SectionHeading
+            eyebrow="Mindset"
+            title="Continuous Learning"
+            description="“The beautiful thing about learning is that no one can take it away from you.” I stay curious and keep expanding my knowledge to build better solutions."
+          />
+          <motion.div {...inView} variants={stagger} className="grid gap-6 md:grid-cols-3">
+            {learning.map((l) => (
+              <motion.div key={l.title} variants={fadeUp} className="flex gap-4">
+                <IconBadge icon={l.icon} />
+                <div>
+                  <h3 className="font-display font-bold text-slate-900 dark:text-white">{l.title}</h3>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{l.description}</p>
+                </div>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
-      </section>
-    </div>
-  );
+      </div>
+    </section>
+
+    <section className="section-padding pb-24">
+      <div className="container-max">
+        <CtaBanner title="Need these skills on your team?" description="Let’s talk about what you’re building." />
+      </div>
+    </section>
+  </div>
+);
 };
 
 export default Skills;

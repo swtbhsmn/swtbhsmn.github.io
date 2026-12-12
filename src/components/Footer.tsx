@@ -1,76 +1,84 @@
-import React from 'react';
-import { Github, Linkedin, Mail, Twitter, Heart } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Code2, Heart, Mail, MapPin, Briefcase } from 'lucide-react';
 import { profileName, socialMedia } from '../constant';
 
-const Footer = () => {
-  const socialLinks = socialMedia
+const quickLinks = [
+  { name: 'About', path: '/about' },
+  { name: 'Projects', path: '/projects' },
+  { name: 'Skills', path: '/skills' },
+  { name: 'Experience', path: '/experience' },
+  { name: 'Contact', path: '/contact' },
+];
 
-  return (
-    <footer className="bg-dark-900 text-white">
-      <div className="container-max section-padding py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <h3 className="text-xl font-bold mb-4">{profileName}</h3>
-            <p className="text-gray-400 mb-4">
-              Full Stack Software Engineer passionate about creating innovative solutions
-              and building exceptional user experiences.
-            </p>
-            <div className="flex space-x-4">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 bg-dark-800 rounded-lg hover:bg-primary-600 transition-colors duration-200"
-                  aria-label={social.label}
-                >
-                  <social.icon className="h-5 w-5" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2">
-              {['About', 'Projects', 'Skills', 'Experience', 'Blog', 'Contact'].map((link) => (
-                <li key={link}>
-                  <a
-                    href={`/${link.toLowerCase()}`}
-                    className="text-gray-400 hover:text-white transition-colors duration-200"
-                  >
-                    {link}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Get In Touch</h4>
-            <p className="text-gray-400 mb-2">
-              <strong>Email:</strong> contact@swetabh.com
-            </p>
-            <p className="text-gray-400 mb-2">
-              <strong>Location:</strong> Bangalore, India
-            </p>
-            <p className="text-gray-400">
-              <strong>Available for:</strong> Freelance & Full-time
-            </p>
+const Footer = () => (
+  <footer className="relative overflow-hidden bg-slate-950 text-slate-300">
+    <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[70%] -translate-x-1/2 rounded-full bg-primary-700/20 blur-3xl" />
+    <div className="container-wide relative py-14">
+      <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <Link to="/" className="flex items-center gap-2">
+            <Code2 className="h-7 w-7 text-primary-400" strokeWidth={2.5} />
+            <span className="font-display text-lg font-bold text-white">{profileName}</span>
+          </Link>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+            Full-stack and Generative AI engineer building performant web products, dependable APIs, and useful
+            AI-powered experiences.
+          </p>
+          <div className="mt-5 flex gap-3">
+            {socialMedia.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:bg-primary-600 hover:text-white"
+              >
+                <social.icon className="h-5 w-5" />
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="border-t border-dark-700 mt-8 pt-8 text-center">
-          <p className="text-gray-400 flex items-center justify-center">
-            Made with <Heart className="h-4 w-4 text-red-500 mx-1" /> by {profileName}
-            <span className="mx-2">•</span>
-            © {new Date().getFullYear()} All rights reserved
-          </p>
+        <div>
+          <h4 className="font-display font-semibold text-white">Quick Links</h4>
+          <ul className="mt-4 grid grid-cols-2 gap-2 text-sm md:grid-cols-1">
+            {quickLinks.map((link) => (
+              <li key={link.path}>
+                <Link to={link.path} className="text-slate-400 transition hover:text-white">
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="font-display font-semibold text-white">Get In Touch</h4>
+          <ul className="mt-4 space-y-3 text-sm text-slate-400">
+            <li>
+              <a href="mailto:contact@swetabh.com" className="inline-flex items-center gap-2 hover:text-white">
+                <Mail className="h-4 w-4 text-primary-400" /> contact@swetabh.com
+              </a>
+            </li>
+            <li className="inline-flex items-center gap-2">
+              <MapPin className="h-4 w-4 text-primary-400" /> Bangalore, India
+            </li>
+            <li className="flex items-center gap-2">
+              <Briefcase className="h-4 w-4 text-primary-400" /> Freelance &amp; Full-time
+            </li>
+          </ul>
         </div>
       </div>
-    </footer>
-  );
-};
+
+      <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-sm text-slate-500 sm:flex-row">
+        <p className="flex items-center">
+          Made with <Heart className="mx-1 h-4 w-4 fill-red-500 text-red-500" /> by {profileName}
+        </p>
+        <p>© {new Date().getFullYear()} All rights reserved</p>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

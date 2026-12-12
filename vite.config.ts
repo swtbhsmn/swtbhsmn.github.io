@@ -13,6 +13,11 @@ export default defineConfig({
           dest: '.', // copy as 404.html later
           rename: '404.html',
         },
+        {
+          src: path.resolve(__dirname, 'dist/index.html'),
+          dest: '.', // copy as 404.html later
+          rename: '404.html',
+        }
       ],
       hook: 'writeBundle',
     }),
@@ -21,7 +26,7 @@ export default defineConfig({
     exclude: ['lucide-react'],
   },
   server:{
-    port:3000
+    port:3001
   },
   base: '/'
 });

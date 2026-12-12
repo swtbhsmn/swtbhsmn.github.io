@@ -20,7 +20,7 @@ const defaultQuestions = [
   },
   {
     id: 3,
-    text: "Tell me about his skills?",
+    text: "What has he built with Generative AI?",
     icon: Settings,
     category: ""
   }

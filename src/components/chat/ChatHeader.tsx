@@ -15,7 +15,7 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({ onClose, onClear }) => {
             <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
           </div>
           <div>
-            <h3 className="font-semibold text-sm">Pixareon AI Assistant</h3>
+            <h3 className="font-semibold text-sm">Ask about Swetabh</h3>
             <p className="text-xs text-blue-100">Online • Ready to help</p>
           </div>
         </div>

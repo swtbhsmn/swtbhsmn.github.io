@@ -1,7 +1,40 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, MessageCircle, Send } from 'lucide-react';
 import { contactInfo, socialMedia } from '../constant';
+import { IconBadge, PageHero, SectionHeading, fadeUp, inView, stagger } from '../components/ui/section';
+
+const services = [
+  'Full-stack web development',
+  'React and Node.js applications',
+  'API development and integration',
+  'Database design and optimization',
+  'Code review and consulting',
+  'Technical mentoring',
+];
+
+const faqs = [
+  {
+    question: 'What is your typical response time?',
+    answer: 'I usually respond to emails within 24 hours during business days. For urgent matters, feel free to mention it in the subject line.',
+  },
+  {
+    question: 'Do you work with international clients?',
+    answer: "Yes! I work with clients from all over the world. I'm flexible with time zones and communication preferences.",
+  },
+  {
+    question: 'What are your rates?',
+    answer: "My rates vary depending on the project scope, timeline, and requirements. I'm happy to discuss pricing after understanding your specific needs.",
+  },
+  {
+    question: 'Do you provide ongoing support?',
+    answer: "Yes, I offer maintenance and support packages for projects I've worked on. We can discuss the details based on your needs.",
+  },
+];
+
+const inputClass =
+  'w-full rounded-xl border border-slate-200 bg-white/90 px-4 py-3 text-slate-900 placeholder:text-slate-400 transition focus:border-primary-500 focus:outline-none focus:ring-4 focus:ring-primary-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500';
+const labelClass = 'mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -11,8 +44,6 @@ const Contact = () => {
     message: '',
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
       ...formData,
@@ -20,279 +51,141 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    // Reset form
-    setFormData({ name: '', email: '', subject: '', message: '' });
-    setIsSubmitting(false);
-    
-    // Show success message (you can implement a toast notification here)
-    alert('Message sent successfully! I\'ll get back to you soon.');
+    const subject = encodeURIComponent(formData.subject);
+    const body = encodeURIComponent(`Hi Swetabh,\n\n${formData.message}\n\nFrom: ${formData.name}\nEmail: ${formData.email}`);
+    window.location.href = `mailto:contact@swetabh.com?subject=${subject}&body=${body}`;
   };
 
 
 
-  const socialLinks = socialMedia
-
   return (
-    <div className="min-h-screen pt-16">
-      {/* Hero Section */}
-      <section className="section-padding py-20">
-        <div className="container-max">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h1 className="text-4xl lg:text-5xl font-bold text-dark-900 mb-6">
-              Get In <span className="gradient-text">Touch</span>
-            </h1>
-            <p className="text-lg text-dark-600 max-w-3xl mx-auto">
-              I'm always interested in new opportunities, collaborations, and interesting projects.
-              Whether you have a question, want to work together, or just want to say hello, I'd love to hear from you.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+    <div className="overflow-hidden">
+      <PageHero
+        eyebrow="Contact"
+        title={
+          <>
+            Let’s build something <span className="gradient-text">amazing together</span>
+          </>
+        }
+        description="I'm always interested in new opportunities, collaborations, and interesting projects. Whether you have a question, want to work together, or just want to say hello, I'd love to hear from you."
+      />
 
-      {/* Contact Form and Info */}
-      <section className="section-padding py-20 bg-gray-50">
-        <div className="container-max">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Contact Form */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <div className="card p-8">
-                <div className="flex items-center mb-6">
-                  <MessageCircle className="h-6 w-6 text-primary-600 mr-3" />
-                  <h2 className="text-2xl font-bold text-dark-900">Send a Message</h2>
-                </div>
-                
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <label htmlFor="name" className="block text-sm font-medium text-dark-700 mb-2">
-                        Name *
-                      </label>
-                      <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200"
-                        placeholder="Your name"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="email" className="block text-sm font-medium text-dark-700 mb-2">
-                        Email *
-                      </label>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200"
-                        placeholder="your.email@example.com"
-                      />
-                    </div>
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="subject" className="block text-sm font-medium text-dark-700 mb-2">
-                      Subject *
-                    </label>
-                    <input
-                      type="text"
-                      id="subject"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200"
-                      placeholder="What's this about?"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-dark-700 mb-2">
-                      Message *
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      rows={6}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 resize-none"
-                      placeholder="Tell me about your project or just say hello..."
-                    />
-                  </div>
-                  
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full btn-primary flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        <Send className="h-5 w-5 mr-2" />
-                        Send Message
-                      </>
-                    )}
-                  </button>
-                </form>
-              </div>
-            </motion.div>
-
-            {/* Contact Info */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="space-y-8"
-            >
+      <section className="section-padding pb-20">
+        <div className="container-max grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
+          {/* Form */}
+          <motion.div {...inView} variants={fadeUp} className="card p-6 hover:translate-y-0 sm:p-8">
+            <div className="mb-6 flex items-center gap-4">
+              <IconBadge icon={MessageCircle} />
               <div>
-                <h2 className="text-2xl font-bold text-dark-900 mb-6">Contact Information</h2>
-                <div className="space-y-6">
-                  {contactInfo.map((info, index) => (
-                    <a
-                      key={index}
-                      href={info.href}
-                      target={info.href.startsWith('http') ? '_blank' : undefined}
-                      rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="flex items-center p-4 bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-md hover:scale-105 transition-all duration-200 group"
-                    >
-                      <div className="flex-shrink-0 w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center group-hover:bg-primary-200 transition-colors">
-                        <info.icon className="h-6 w-6 text-primary-600" />
-                      </div>
-                      <div className="ml-4">
-                        <h3 className="text-sm font-medium text-dark-500">{info.title}</h3>
-                        <p className="text-lg font-semibold text-dark-900">{info.value}</p>
-                      </div>
-                    </a>
-                  ))}
+                <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">Send a Message</h2>
+                <p className="text-sm text-slate-500 dark:text-slate-400">Opens a pre-filled draft in your email app.</p>
+              </div>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid gap-5 md:grid-cols-2">
+                <div>
+                  <label htmlFor="name" className={labelClass}>Name *</label>
+                  <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required className={inputClass} placeholder="Your name" />
+                </div>
+                <div>
+                  <label htmlFor="email" className={labelClass}>Email *</label>
+                  <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required className={inputClass} placeholder="your.email@example.com" />
                 </div>
               </div>
-
               <div>
-                <h3 className="text-xl font-semibold text-dark-900 mb-4">Follow Me</h3>
-                <div className="flex space-x-4">
-                  {socialLinks.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-3 bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-md hover:scale-105 transition-all duration-200 group"
-                      aria-label={social.label}
-                    >
-                      <social.icon className="h-6 w-6 text-dark-600 group-hover:text-primary-600 transition-colors" />
-                    </a>
-                  ))}
-                </div>
+                <label htmlFor="subject" className={labelClass}>Subject *</label>
+                <input type="text" id="subject" name="subject" value={formData.subject} onChange={handleChange} required className={inputClass} placeholder="What's this about?" />
               </div>
-
-              <div className="card p-6">
-                <h3 className="text-xl font-semibold text-dark-900 mb-4">Let's Work Together</h3>
-                <p className="text-dark-600 mb-4">
-                  I'm currently available for freelance projects and full-time opportunities.
-                  Here's what I can help you with:
-                </p>
-                <ul className="space-y-2">
-                  {[
-                    'Full-stack web development',
-                    'React and Node.js applications',
-                    'API development and integration',
-                    'Database design and optimization',
-                    'Code review and consulting',
-                    'Technical mentoring',
-                  ].map((service, index) => (
-                    <li key={index} className="flex items-center">
-                      <span className="w-2 h-2 bg-primary-600 rounded-full mr-3"></span>
-                      <span className="text-dark-600">{service}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div>
+                <label htmlFor="message" className={labelClass}>Message *</label>
+                <textarea id="message" name="message" value={formData.message} onChange={handleChange} required rows={6} className={`${inputClass} resize-none`} placeholder="Tell me about your project or just say hello..." />
               </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="section-padding py-20">
-        <div className="container-max">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl lg:text-4xl font-bold text-dark-900 mb-4">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-lg text-dark-600 max-w-2xl mx-auto">
-              Quick answers to common questions about working with me.
-            </p>
+              <button type="submit" className="btn-primary flex w-full items-center justify-center">
+                <Send className="mr-2 h-5 w-5" />
+                Open Email Draft
+              </button>
+            </form>
           </motion.div>
 
-          <div className="max-w-3xl mx-auto space-y-6">
-            {[
-              {
-                question: 'What is your typical response time?',
-                answer: 'I usually respond to emails within 24 hours during business days. For urgent matters, feel free to mention it in the subject line.',
-              },
-              {
-                question: 'Do you work with international clients?',
-                answer: 'Yes! I work with clients from all over the world. I\'m flexible with time zones and communication preferences.',
-              },
-              {
-                question: 'What are your rates?',
-                answer: 'My rates vary depending on the project scope, timeline, and requirements. I\'m happy to discuss pricing after understanding your specific needs.',
-              },
-              {
-                question: 'Do you provide ongoing support?',
-                answer: 'Yes, I offer maintenance and support packages for projects I\'ve worked on. We can discuss the details based on your needs.',
-              },
-            ].map((faq, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="card p-6"
+          {/* Info */}
+          <motion.div {...inView} variants={stagger} className="space-y-5">
+            {contactInfo.map((info) => (
+              <motion.a
+                key={info.title}
+                variants={fadeUp}
+                href={info.href}
+                target={info.href.startsWith('http') ? '_blank' : undefined}
+                rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                className="card group flex items-center gap-4 p-5"
               >
-                <h3 className="text-lg font-semibold text-dark-900 mb-3">
-                  {faq.question}
-                </h3>
-                <p className="text-dark-600">{faq.answer}</p>
-              </motion.div>
+                <IconBadge icon={info.icon} />
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm text-slate-500 dark:text-slate-400">{info.title}</p>
+                  <p className="truncate font-semibold text-slate-900 dark:text-white">{info.value}</p>
+                </div>
+                <ArrowUpRight className="h-5 w-5 text-slate-300 transition group-hover:text-primary-600 dark:text-slate-600" />
+              </motion.a>
             ))}
-          </div>
+
+            <motion.div variants={fadeUp} className="flex gap-3">
+              {socialMedia.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="icon-tile h-12 w-12 text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-300"
+                >
+                  <social.icon className="h-5 w-5" />
+                </a>
+              ))}
+            </motion.div>
+
+            <motion.div
+              variants={fadeUp}
+              className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-700 via-primary-800 to-indigo-950 p-6 text-white shadow-xl shadow-primary-900/20"
+            >
+              <div aria-hidden className="absolute -bottom-20 -right-12 h-48 w-48 rounded-full bg-sky-400/30 blur-2xl" />
+              <h3 className="relative font-display text-xl font-bold">Let’s Work Together</h3>
+              <p className="relative mt-2 text-sm text-primary-100/90">
+                Available for freelance projects and full-time opportunities. Here’s what I can help with:
+              </p>
+              <ul className="relative mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                {services.map((s) => (
+                  <li key={s} className="flex items-center gap-2 text-sm">
+                    <Check className="h-4 w-4 shrink-0 text-sky-300" /> {s}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section-padding pb-24">
+        <div className="container-max max-w-3xl">
+          <SectionHeading eyebrow="FAQ" title="Frequently Asked Questions" description="Quick answers to common questions about working with me." />
+          <motion.div {...inView} variants={stagger} className="space-y-3">
+            {faqs.map((faq, i) => (
+              <motion.details
+                key={faq.question}
+                variants={fadeUp}
+                open={i === 0}
+                className="group rounded-2xl border border-slate-100 bg-white/90 p-5 shadow-sm transition open:shadow-md dark:border-slate-800 dark:bg-slate-900"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display font-semibold text-slate-900 dark:text-white [&::-webkit-details-marker]:hidden">
+                  {faq.question}
+                  <ChevronDown className="h-5 w-5 shrink-0 text-primary-600 transition-transform group-open:rotate-180 dark:text-primary-400" />
+                </summary>
+                <p className="mt-3 text-slate-600 dark:text-slate-400">{faq.answer}</p>
+              </motion.details>
+            ))}
+          </motion.div>
         </div>
       </section>
     </div>

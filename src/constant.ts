@@ -1,74 +1,14 @@
 import { Github, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
 
 export const profileName = "Swetabh Suman"
-export const professionName = "Full Stack Software Engineer"
+export const professionName = "Full-Stack & Generative AI Engineer"
 export const profileAddress = "Bangalore, IN"
-export const yearOfExperience = "3+"
+export const yearOfExperience = "5+"
 export const socialMedia = [
     { icon: Github, href: 'https://github.com/swtbhsmn', label: 'GitHub' },
     { icon: Linkedin, href: 'https://linkedin.com/in/swetabhsuman', label: 'LinkedIn' },
     { icon: Mail, href: 'mailto:contact@swetabh.com', label: 'Email' },
 ]
-export const projects = [
-    {
-        title: 'Bio link',
-        description: 'Create your personalized link-in-bio page in minutes.',
-        image: '/images/onelink.png',
-        tags: ['React', 'Node.js', 'MongoDB'],
-        url: 'https://link.pixareon.com',
-        category: 'Web Apps',
-        github: 'https://github.com',
-        demo: 'https://link.pixareon.com',
-        featured: true,
-    },
-    {
-        title: 'Exam Management App',
-        description: 'Collaborative task management tool with real-time updates and team features.',
-        image: '/images/examaii.png',
-        tags: ['React', 'Node.js', 'MongoDB', "TypeScript", "GenAI"],
-        url: 'https://examaii.pixareon.com',
-        category: 'Web Apps',
-        github: 'https://github.com',
-        demo: 'https://examaii.pixareon.com',
-        featured: true,
-    },
-    {
-        title: 'Wisdom Quotes',
-        description: 'Discover and share the best wisdom quotes. Stay inspired with daily motivational sayings from philosophers, thinkers, and leaders.',
-        image: '/images/quotes.png',
-        tags: ['React', 'Redis', 'Node.js', 'Express.js'],
-        url: 'https://quotes.pixareon.com',
-        category: 'Web Apps',
-        github: 'https://github.com',
-        demo: 'https://quotes.pixareon.com',
-        featured: true,
-    },
-    
-    {
-        title: 'GitHub Compare',
-        description: 'Searches GitHub users and filters them by followers and number of repositories',
-        image: '/images/githubcmp.png',
-        tags: ['React'],
-        url: 'https://63b6da495870820952462ad3--effervescent-pie-544798.netlify.app',
-        category: 'Web Apps',
-        github: 'https://github.com',
-        demo: 'https://63b6da495870820952462ad3--effervescent-pie-544798.netlify.app',
-        featured: true,
-    },
-
-    {
-        title: 'String case utils',
-        description: 'A lightweight TypeScript utility library for common string manipulation tasks, including case conversions, whitespace removal, numeric checks, and more.',
-        image: '/images/strnpm.png',
-        tags: ['Node, Typescript', 'Npm'],
-        url: 'https://www.npmjs.com/package/string-case-utils',
-        category: 'Open Source',
-        github: 'https://github.com/swtbhsmn/string-case-utils.git',
-        demo: 'https://github.com/swtbhsmn/string-case-utils.git',
-        featured: true,
-    },
-]
-
 export const contactInfo = [
     {
         icon: Mail,
@@ -91,14 +31,26 @@ export const contactInfo = [
 ]
 
 export const aboutMe = [
-    "I'm a passionate full-stack software engineer with over 3+ years of experience building web applications that solve real-world problems. My journey in tech started with curiosity and has evolved into a deep love for creating elegant, efficient solutions.",
+    "I'm a full-stack and Generative AI engineer with 5+ years of experience building and improving web applications that solve real-world problems. I work across the stack, from responsive React interfaces to secure APIs, AI-powered features, and cloud deployments.",
 
-    "I specialize in modern JavaScript frameworks, cloud technologies, and have a strong foundation in computer science fundamentals. I believe in writing clean, maintainable code and following best practices to deliver exceptional user experiences.",
+    "My core toolkit includes React, TypeScript, Node.js, Python, FastAPI, databases, AWS, and Docker. I care about measurable performance, maintainable code, reliable delivery, and user experiences that feel effortless.",
 
-    "When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects, or enjoying the great outdoors with my camera in hand."
+    "I also build independent products, AI-assisted experiences, and open-source utilities—turning practical ideas into useful, production-minded software while continuously learning and sharing what I discover."
 ]
 
 export const timeline = [
+    {
+        year: 'October, 2026 - Present',
+        title: 'Senior Software Design Engineer',
+        company: 'WinWire',
+        description: 'Working as a Senior Software Design Engineer.',
+    },
+    {
+        year: 'August, 2025 - August, 2026',
+        title: 'Software Engineer',
+        company: 'MapleLabs (A Xoriant Company)',
+        description: 'Delivered secure full-stack features and cloud-native services using React, TypeScript, Node.js, Python, and AWS.',
+    },
     {
         year: 'January, 2022 - June, 2025',
         title: 'Software Engineer',
@@ -118,3 +70,37 @@ export const timeline = [
         description: 'Bachelor\'s degree in Computer Science with focus on software engineering.',
     },
 ];
+
+export const currentRole = timeline[0]
+
+export const heroTagline =
+    "Building scalable products, cloud-native platforms, and AI-powered solutions that make a difference."
+
+export const certification = {
+    title: 'AWS Developer Certified',
+    href: 'https://www.credly.com/badges/26613f24-ca0b-4687-b0bb-396d49eb230f/linked_in_profile',
+}
+
+// Logos live in /public/icons. `mono` logos are dark-on-transparent and get inverted in dark mode.
+export const techStack = [
+    { name: 'React', icon: '/icons/react.svg' },
+    { name: 'TypeScript', icon: '/icons/typescript.svg' },
+    { name: 'Node.js', icon: '/icons/nodejs.svg' },
+    { name: 'Python', icon: '/icons/python.svg' },
+    { name: 'AWS', icon: '/icons/aws.svg', mono: true, wide: true },
+    { name: 'Docker', icon: '/icons/docker.svg' },
+    { name: 'Kubernetes', icon: '/icons/kubernetes.svg' },
+    { name: 'PostgreSQL', icon: '/icons/postgresql.svg' },
+    { name: 'MongoDB', icon: '/icons/mongodb.svg' },
+    { name: 'GitHub', icon: '/icons/github.svg', mono: true },
+    { name: 'FastAPI', icon: '/icons/fastapi.svg' },
+    { name: 'Redis', icon: '/icons/redis.svg' },
+]
+
+export const heroTech = techStack.filter((t) => ['React', 'Node.js', 'Python', 'AWS'].includes(t.name))
+
+export const heroStats = [
+    { value: yearOfExperience, label: 'Years Experience', icon: 'rocket' },
+    { value: 'AWS', label: 'Certified Developer', icon: 'cloud' },
+    { value: 'Bengaluru', label: 'Based', icon: 'globe' },
+] as const

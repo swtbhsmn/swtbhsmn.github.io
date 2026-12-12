@@ -15,6 +15,7 @@
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.14",
     "@radix-ui/react-slot": "^1.2.3",
+    "@reduxjs/toolkit": "^2.16.0",
     "class-variance-authority": "^0.7.1",
     "framer-motion": "^10.16.16",
     "gh-pages": "^6.3.0",
@@ -24,6 +25,7 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-intersection-observer": "^9.5.3",
+    "react-redux": "^9.3.1",
     "react-router-dom": "^6.20.1",
     "string-case-utils": "^1.0.3",
     "tailwind-merge": "^3.3.1"
