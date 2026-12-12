@@ -2,11 +2,12 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type { Project, ProjectHealth, ProjectsResponse } from '../types/project';
 
 /**
- * Where project data comes from. Defaults to the static file in /public/data;
+ * Where project data comes from. Defaults to the static file public/projects.json
+ * (served at /projects.json — GitHub Pages returned 404 for anything under /data/);
  * set VITE_PROJECTS_API_URL to point at a real backend that serves the same
  * shape at `<base>/projects.json`.
  */
-const baseUrl = import.meta.env.VITE_PROJECTS_API_URL ?? '/data/';
+const baseUrl = import.meta.env.VITE_PROJECTS_API_URL ?? '/';
 
 const HEALTH_TIMEOUT_MS = 8000;
 
