@@ -1,0 +1,57 @@
+# Swetabh Suman
+
+> Swetabh Suman is a full-stack and Generative AI engineer based in Bangalore, India, with 5+ years of experience building performant React applications, secure APIs, AI-powered features, and cloud-native products. Swetabh is currently a Senior Software Design Engineer at WinWire and is open to freelance projects and full-time opportunities.
+
+Core toolkit: React, TypeScript, Node.js, Python, FastAPI, MongoDB, PostgreSQL, Redis, AWS, Docker, and Kubernetes. Swetabh works across the stack, from responsive interfaces to secure services, LLM integrations, and cloud deployments, with a focus on measurable performance, maintainable code, and reliable delivery.
+
+## Pages
+
+- [Home](https://swetabh.com/): Overview, highlights, and featured work
+- [About](https://swetabh.com/about): Background, values, and interests
+- [Experience](https://swetabh.com/experience): Professional timeline and education
+- [Skills](https://swetabh.com/skills): Technical skills grouped by area
+- [Projects](https://swetabh.com/projects): Independent products and open-source work
+- [Contact](https://swetabh.com/contact): How to get in touch
+- [Resume (PDF)](https://swetabh.com/docs/Swetabh_Suman_Resume.pdf): Full resume
+
+## Experience
+
+- Senior Software Design Engineer, WinWire (October 2026 – Present)
+- Software Engineer, MapleLabs (A Xoriant Company) (August 2025 – August 2026): Delivered secure full-stack features and cloud-native services using React, TypeScript, Node.js, Python, and AWS
+- Software Engineer, DataGrokr Analytics Pvt. Ltd. (January 2022 – June 2025): Built and maintained multiple client projects using React, Node.js, Python, and cloud services
+- Software Engineer Intern, DataGrokr Analytics Pvt. Ltd. (July 2021): Built responsive, interactive user interfaces
+- B.Tech in Computer Science, Lovely Professional University (2021)
+
+## Skills
+
+- Frontend: React.js, JavaScript, TypeScript, HTML, CSS, server-side rendering, state management
+- Backend: Node.js, Express.js, Python, FastAPI, REST APIs, OpenAPI / Swagger, microservices
+- Databases: MongoDB, PostgreSQL, MySQL, DynamoDB, Redis
+- Cloud & DevOps: AWS Lambda, API Gateway, S3, EC2, CloudWatch, IAM, CloudFormation, Docker, Jenkins, CI/CD
+- Generative AI: LLM API integration, AI product features, prompt engineering, conversational interfaces
+- Security & Architecture: OAuth2, JWT, Okta, RBAC, distributed systems, serverless architecture, design patterns
+- Quality & Observability: Jest, Mocha, Chai, unit and integration testing, structured logging, root-cause analysis
+
+## Projects
+
+- [Bio link](https://link.pixareon.com): Full-stack product for creating and sharing a personalized link-in-bio page (React, Node.js, MongoDB)
+- [Exam Management App](https://examaii.pixareon.com): AI-assisted platform for creating, managing, and delivering online examinations (React, Node.js, MongoDB, TypeScript, Generative AI)
+- [Wisdom Quotes](https://quotes.pixareon.com): Discover and share wisdom and motivational quotes (React, Redis, Node.js, Express.js)
+- [string-case-utils](https://www.npmjs.com/package/string-case-utils): Lightweight TypeScript library for string case conversion, whitespace removal, numeric checks, and more ([source](https://github.com/swtbhsmn/string-case-utils))
+- [GitHub Compare](https://63b6da495870820952462ad3--effervescent-pie-544798.netlify.app): Compare GitHub profiles by repositories, followers, and other public metrics (React)
+
+## Certifications
+
+- [AWS Certified Developer](https://www.credly.com/badges/26613f24-ca0b-4687-b0bb-396d49eb230f/linked_in_profile): Amazon Web Services
+- [Backend with Node.js, Express & MongoDB](https://www.coursera.org/account/accomplishments/certificate/HTR2B8SRGNM7): Coursera
+
+## Contact
+
+- Email: contact@swetabh.com
+- [GitHub](https://github.com/swtbhsmn)
+- [LinkedIn](https://www.linkedin.com/in/swetabhsuman/)
+- Location: Bangalore, India
+
+## Optional
+
+- [Projects data (JSON)](https://swetabh.com/data/projects.json): Machine-readable list of projects
